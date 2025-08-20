@@ -1,0 +1,50 @@
+📚 Proyecto Biblioteca Virtual con Spring Boot + MySQL + JUnit
+
+=== Requisitos Previos ===
+1. Tener instalado:
+   - Java 17 o superior
+   - Maven
+   - MySQL (con usuario y contraseña configurados)
+   - IntelliJ IDEA (recomendado)
+
+=== Configuración de la Base de Datos ===
+1. Crear las bases de datos en MySQL:
+   CREATE DATABASE biblioteca_db;
+   CREATE DATABASE biblioteca_test;
+
+2. Editar los archivos de configuración con tu usuario y contraseña de MySQL:
+   - src/main/resources/application.properties
+   - src/test/resources/application-test.properties
+
+=== Ejecución del Proyecto ===
+1. Importar el proyecto en IntelliJ IDEA como proyecto Maven.
+2. Ejecutar la clase principal:
+   com.ejemplo.biblioteca.BibliotecaApplication
+
+=== Endpoints CRUD (REST API) ===
+- POST   /api/libros        → Crear un libro
+- GET    /api/libros        → Listar todos los libros
+- GET    /api/libros/{id}   → Obtener un libro por ID
+- PUT    /api/libros/{id}   → Actualizar un libro existente
+- DELETE /api/libros/{id}   → Eliminar un libro
+
+Ejemplo de JSON para crear un libro (POST /api/libros):
+{
+  "titulo": "El Quijote",
+  "autor": "Miguel de Cervantes",
+  "categoria": "Novela",
+  "disponible": true
+}
+
+=== Pruebas ===
+1. Las pruebas unitarias usan JUnit 5 y Mockito (para servicio y controlador).
+2. Las pruebas de integración usan MySQL (base: biblioteca_test).
+3. Para correr pruebas:
+   mvn test
+
+=== Notas ===
+- El perfil por defecto es "dev" y usa la base `biblioteca_db`.
+- Las pruebas usan un perfil "test" que apunta a `biblioteca_test`.
+- Si quieres poblar datos de ejemplo, revisa el archivo `data.sql`.
+
+
